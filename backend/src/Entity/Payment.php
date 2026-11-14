@@ -38,16 +38,12 @@ class Payment
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $refundedAt = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $providerPaymentId = null;
+
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(string $id): static
-    {
-        $this->id = $id;
-
-        return $this;
     }
 
     public function getReservation(): ?Reservation
@@ -142,6 +138,18 @@ class Payment
     public function setRefundedAt(?\DateTimeImmutable $refundedAt): static
     {
         $this->refundedAt = $refundedAt;
+
+        return $this;
+    }
+
+    public function getProviderPaymentId(): ?string
+    {
+        return $this->providerPaymentId;
+    }
+
+    public function setProviderPaymentId(?string $providerPaymentId): static
+    {
+        $this->providerPaymentId = $providerPaymentId;
 
         return $this;
     }

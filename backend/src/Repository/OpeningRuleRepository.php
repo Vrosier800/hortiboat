@@ -16,6 +16,26 @@ class OpeningRuleRepository extends ServiceEntityRepository
         parent::__construct($registry, OpeningRule::class);
     }
 
+        /**
+     * @return OpeningRule[]
+     */
+    public function findApplicableForDate(\DateTimeImmutable $date): array
+    {
+        $dayOfWeek = (int) $date->format('N');
+
+        return $this->createQueryBuilder('o')
+            ->andWhere('o.active = :active')
+            ->andWhere('o.dayOfWeek = :dayOfWeek')
+            ->andWhere('o.validFrom IS NULL OR o.validFrom <= :date')
+            ->andWhere('o.validUntil IS NULL OR o.validUntil >= :date')
+            ->setParameter('active', true)
+            ->setParameter('dayOfWeek', $dayOfWeek)
+            ->setParameter('date', $date->setTime(0, 0))
+            ->orderBy('o.startTime', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return OpeningRule[] Returns an array of OpeningRule objects
 //     */

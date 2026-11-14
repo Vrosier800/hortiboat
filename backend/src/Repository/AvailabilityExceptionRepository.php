@@ -16,8 +16,25 @@ class AvailabilityExceptionRepository extends ServiceEntityRepository
         parent::__construct($registry, AvailabilityException::class);
     }
 
+        /**
+     * @return AvailabilityException[]
+     */
+    public function findOverlapping(
+        \DateTimeImmutable $startAt,
+        \DateTimeImmutable $endAt,
+    ): array {
+        return $this->createQueryBuilder('a')
+            ->andWhere('a.startAt < :endAt')
+            ->andWhere('a.endAt > :startAt')
+            ->setParameter('startAt', $startAt)
+            ->setParameter('endAt', $endAt)
+            ->orderBy('a.startAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
-//     * @return AvailabilityExeption[] Returns an array of AvailabilityExeption objects
+//     * @return AvailabilityException[] Returns an array of AvailabilityExeption objects
 //     */
 //    public function findByExampleField($value): array
 //    {
@@ -31,7 +48,7 @@ class AvailabilityExceptionRepository extends ServiceEntityRepository
 //        ;
 //    }
 
-//    public function findOneBySomeField($value): ?AvailabilityExeption
+//    public function findOneBySomeField($value): ?AvailabilityException
 //    {
 //        return $this->createQueryBuilder('a')
 //            ->andWhere('a.exampleField = :val')

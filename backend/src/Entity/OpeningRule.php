@@ -40,13 +40,6 @@ class OpeningRule
         return $this->id;
     }
 
-    public function setId(string $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
-
     public function getDayOfWeek(): ?int
     {
         return $this->dayOfWeek;

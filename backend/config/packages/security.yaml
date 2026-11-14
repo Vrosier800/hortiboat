@@ -47,6 +47,9 @@ security:
         - { path: ^/api/login_check$, roles: PUBLIC_ACCESS }
         - { path: ^/api/register$, roles: PUBLIC_ACCESS }
 
+        # Autorisation STRIPE WEBHOOK
+        - { path: ^/api/stripe/webhook$, roles: PUBLIC_ACCESS}
+        
         # Catalogue visible sans compte
         - { path: ^/api/activities, roles: PUBLIC_ACCESS, methods: [GET] }
         - { path: ^/api/formulas, roles: PUBLIC_ACCESS, methods: [GET] }

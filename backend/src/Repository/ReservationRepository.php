@@ -16,6 +16,24 @@ class ReservationRepository extends ServiceEntityRepository
         parent::__construct($registry, Reservation::class);
     }
 
+    public function hasOverlap(
+        \DateTimeImmutable $startAt,
+        \DateTimeImmutable $endAt,
+    ): bool {
+        $count = $this->createQueryBuilder('r')
+            ->select('COUNT(r.id)')
+            ->andWhere('r.startAt < :endAt')
+            ->andWhere('r.endAt > :startAt')
+            ->andWhere('r.status != :cancelled')
+            ->setParameter('startAt', $startAt)
+            ->setParameter('endAt', $endAt)
+            ->setParameter('cancelled', 'CANCELLED')
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return (int) $count > 0;
+    }
+
 //    /**
 //     * @return Reservation[] Returns an array of Reservation objects
 //     */

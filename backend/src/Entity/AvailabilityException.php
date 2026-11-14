@@ -33,13 +33,6 @@ class AvailabilityException
         return $this->id;
     }
 
-    public function setId(string $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
-
     public function getStartAt(): ?\DateTimeImmutable
     {
         return $this->startAt;

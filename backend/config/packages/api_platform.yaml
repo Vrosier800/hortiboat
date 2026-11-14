@@ -6,6 +6,9 @@ api_platform:
         paths:
             - '%kernel.project_dir%/src/Entity'
             - '%kernel.project_dir%/src/Dto'
+    
+    exception_to_status:
+        App\Exception\SlotUnavailableException: 409
 
     defaults:
         stateless: true
